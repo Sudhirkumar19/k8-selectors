@@ -112,3 +112,26 @@ Maintenance mode
 Spot/preemptible nodes
 
 Control-plane isolation
+
+-----
+
+Label node
+
+...
+
+kubectl taint nodes ip-192-168-2-237.ec2.internal hardware=gpu:NoSchedule
+
+...
+
+Untaint
+
+---
+
+...
+
+kubectl taint nodes ip-192-168-2-237.ec2.internal hardware=gpu:NoSchedule-
+
+# for UNtaint keep - at the end
+
+...
+

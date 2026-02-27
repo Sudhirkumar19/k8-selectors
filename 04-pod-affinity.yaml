@@ -1,0 +1,53 @@
+apiVersion : v1
+kind: Pod
+metadata:
+    name: pod-1
+    labels:
+      purpose: affinity
+spec:
+  containers:
+  - name: nginx
+    image: nginx:stable-perl
+
+
+# pod -1 selects one node, so we have to send pod-2 also to same node then it is called pod affinity
+
+---
+apiVersion : v1
+kind: Pod
+metadata:
+    name: pod-2
+spec:
+  affinity:
+    podAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+          - key: purpose
+            operator: In
+            values:
+            - pod-1 # scheduling to go to pod-1
+        topologyKey: topology.kubernetes.io/zone
+  containers:
+  - name: nginx
+    image: nginx:stable-perl
+
+---
+apiVersion : v1
+kind: Pod
+metadata:
+    name: pod-3
+spec:
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+          - key: purpose
+            operator: In
+            values:
+            - affinity  # it will go to different node other than affinity node- Anti affinity is given, if affinity is given it will go to same node
+        topologyKey: topology.kubernetes.io/zone
+  containers:
+  - name: nginx
+    image: nginx:stable-perl

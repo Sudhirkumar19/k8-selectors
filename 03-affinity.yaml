@@ -1,0 +1,26 @@
+apiVersion : v1
+kind: Pod
+metadata:
+    name: nginx
+spec:
+  affinity:
+    nodeAffinity:
+    # hard ware
+      prefferedDuringSchedulingIgnoredDuringExecution: 
+      - weight: 1  # here weight can be taken from 1 to 100, it will check 100 keys if not found pod will schedule in any one of the node
+        preference:
+          matchExpressions:
+          - key: another-node-label-key
+            operator: In
+            values:
+            - another-node-lable-value
+  containers:
+  - name: nginx
+    image: nginx:stable-perl
+  nodeSelector:
+    hardware: gpu 
+  tolerations:
+  - key: "hardware"
+    operator: "Equal"
+    value: "gpu"
+    effect: "Noschedule" # this is we have tainted  already by running commands check in readme.MD file
